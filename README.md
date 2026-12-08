@@ -1,36 +1,32 @@
-# 🧪 Virtual Molecular Library & MolLogP Prediction
+﻿# 🧪 Virtual Molecular Library & MolLogP Prediction
 
-This project generates a **virtual library of molecules** from chemical scaffolds, computes **molecular descriptors**, and predicts **lipophilicity (MolLogP)** using machine learning.
-
----
+This project generates a virtual library of molecules from chemical scaffolds and substituents using RDKit (`Chem.molzip`), deduplicates canonical structures prior to splitting, computes molecular descriptors, and trains a Random Forest regressor to approximate RDKit-computed lipophilicity (`RDKit_MolLogP`).
 
 ## 🚀 Steps
 
-1. **Scaffold-based combinatorial library generation** (RDKit)
-2. **Descriptor calculation** and **Lipinski rule evaluation**
-3. **Random Forest regression** for MolLogP prediction
-4. **Feature importance analysis** (chemical descriptor relevance)
-5. **Tanimoto similarity & chemical diversity visualization**
-
----
+1. Scaffold-based combinatorial library assembly with `Chem.molzip` and removal of dummy atoms (`*`)
+2. Canonical SMILES deduplication before train/test splitting (80/20 split, zero train/test overlap)
+3. Molecular descriptor calculation and Lipinski rule evaluation (RDKit)
+4. Random Forest regression for `RDKit_MolLogP` prediction
+5. Feature importance analysis (chemical descriptor relevance)
+6. Tanimoto similarity & chemical diversity visualization
 
 ## 📊 Results
 
-- **Total molecules:** 1452  
-- **R² (test):** 0.87  
-- **MAE:** 0.50  
-- **Top features:** TPSA, NumHAcceptors, MolWt  
-
----
+- **Evaluated combinations:** 1,452
+- **Unique molecules (canonical SMILES, post-deduplication):** 990
+- **Remaining dummy atoms:** 0
+- **Train/test overlap:** 0
+- **Target:** `RDKit_MolLogP` (RDKit-calculated descriptor; experimental logP is not used)
+- **R² (test):** 0.9344
+- **MAE (test):** 0.1525
 
 ## 🧰 Tools & Libraries
 
-`Python` · `RDKit` · `scikit-learn` · `pandas` · `seaborn` · `matplotlib`
-
----
+Python · RDKit · scikit-learn · pandas · seaborn · matplotlib
 
 ## 👤 Author
 
-**Gaetano Lentini**  
-*Drug Discovery & Data Science Enthusiast*  
-📬 [LinkedIn](https://www.linkedin.com/in/gaetanolentini96)  
+Gaetano Lentini  
+Drug Discovery & Data Science Enthusiast  
+📬 LinkedIn
